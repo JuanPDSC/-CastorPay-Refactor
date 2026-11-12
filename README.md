@@ -38,5 +38,5 @@ Para respaldar la separación de servicios en la capa de datos y evitar el almac
 
 ---
 
-## 🚀 Demostración en Vivo
+## Demostración en Vivo
 El simulador interactivo está desplegado mediante **GitHub Pages** en la sección *Environments* / *Pages* de este repositorio.
