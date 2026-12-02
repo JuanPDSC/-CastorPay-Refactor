@@ -40,3 +40,21 @@ Para respaldar la separación de servicios en la capa de datos y evitar el almac
 
 ## Demostración en Vivo
 El simulador interactivo está desplegado mediante **GitHub Pages** en la sección *Environments* / *Pages* de este repositorio.
+
+---
+
+## Fase Final: Impacto en Métricas (DORA, FLOW y SPACE) y Cierre
+
+El objetivo de desacoplar `ProcesoDePago` bajo **SRP** y normalizar la base de datos en cuatro entidades (`clientes`, `transacciones`, `notificaciones`, `facturas`) es recuperar la salud operativa del sistema:
+
+| Métrica / Marco | Escenario Monolítico ("God Class") | Escenario Modular (CastorPay Refactorizado) |
+| :--- | :--- | :--- |
+| **DORA — MTTR** (Tiempo de restauración) | Hasta **8 horas**; cualquier fallo obliga a revisar y redesplegar un bloque monolítico. | **Reducción drástica**; fallos aislados por servicio y rollback/parche localizado sin tumbar pagos. |
+| **FLOW — Cycle Time** (Tiempo de ciclo) | Bloqueos frecuentes y **conflictos en Git** al editar archivos gigantes compartidos. | **Flujo ágil**; cada desarrollador trabaja en módulos o tablas independientes con menor fricción. |
+| **SPACE — Satisfacción y Carga Cognitiva** | Alta presión, miedo a romper módulos ajenos y fatiga al rastrear errores. | **Mayor claridad y confianza**; código legible, responsabilidades acotadas y trazabilidad por servicio. |
+
+### Estructura Final del Repositorio
+* `index.html` y `styles.css`: Interfaz del simulador de pagos y consola de observabilidad en vivo.
+* `app.js`: Servicios desacoplados (`ValidationService`, `TransactionService`, `NotificationService`, `BillingService`) y simulador de persistencia (`DatabaseMock`).
+* `database/schema.sql`: Definición relacional normalizada con llaves foráneas (`clientes`, `transacciones`, `notificaciones`, `facturas`).
+* `README.md`: Diagnóstico arquitectónico, modelo de datos y defensa técnica del proyecto.
